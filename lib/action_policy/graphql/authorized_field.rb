@@ -113,7 +113,7 @@ module ActionPolicy
         private
 
         def underscored_field_name
-          :"#{field.instance_variable_get(:@underscored_name)}?"
+          :"#{::GraphQL::Schema::Member::BuildType.underscore(field.original_name.to_s)}?"
         end
       end
 
