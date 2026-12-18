@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+## 0.6.1 (2026-12-18)
+
 - Fix `authorize_field` default rule with graphql-ruby >= 2.6.13 (no longer relies on the internal `@underscored_name` ivar). ([@johnthepink][])
 
 ## 0.6.0 (2024-07-08)
