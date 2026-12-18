@@ -5,6 +5,7 @@ on:
     branches:
     - master
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -14,7 +15,7 @@ jobs:
       BUNDLE_RETRY: 3
       CI: true
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: jruby

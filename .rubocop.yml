@@ -14,7 +14,7 @@ AllCops:
     - 'lib/generators/**/templates/**/*'
   DisplayCopNames: true
   SuggestExtensions: false
-  TargetRubyVersion: 2.6
+  TargetRubyVersion: 4.0
 
 Standard/BlockSingleLineBraces:
   Enabled: false

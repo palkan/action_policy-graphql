@@ -5,6 +5,7 @@ on:
     branches:
     - master
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
@@ -12,6 +13,7 @@ jobs:
     env:
       BUNDLE_JOBS: 4
       BUNDLE_RETRY: 3
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
       CI: true
     strategy:
       fail-fast: false
@@ -29,8 +31,12 @@ jobs:
           gemfile: "gemfiles/action_policy/master.gemfile"
         - ruby: "2.7"
           gemfile: "Gemfile"
+        - ruby: "4.0"
+          gemfile: "Gemfile"
+        - ruby: "4.1.0-preview2"
+          gemfile: "Gemfile"
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}
